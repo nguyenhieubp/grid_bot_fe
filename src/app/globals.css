@@ -1,0 +1,278 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap');
+
+:root {
+  /* HSL Color Palette */
+  --bg-main: #060814;
+  --bg-card: rgba(13, 17, 39, 0.6);
+  --bg-card-hover: rgba(22, 28, 61, 0.75);
+  
+  --border-color: rgba(255, 255, 255, 0.08);
+  --border-color-glow: rgba(0, 242, 254, 0.3);
+  
+  --text-primary: #f3f4f6;
+  --text-secondary: #9ca3af;
+  --text-muted: #6b7280;
+  
+  /* Cyber Colors */
+  --color-neon-blue: #00f2fe;
+  --color-neon-purple: #4facfe;
+  --color-neon-green: #00ff87;
+  --color-neon-red: #ff007f;
+  --color-neon-yellow: #f59e0b;
+  
+  /* Fonts */
+  --font-outfit: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  
+  /* Glow effects */
+  --glow-blue: 0 0 15px rgba(0, 242, 254, 0.25);
+  --glow-green: 0 0 15px rgba(0, 255, 87, 0.25);
+  --glow-red: 0 0 15px rgba(ff, 0, 127, 0.25);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg-main);
+  background-image: 
+    radial-gradient(at 0% 0%, rgba(16, 24, 76, 0.5) 0px, transparent 50%),
+    radial-gradient(at 100% 100%, rgba(13, 11, 40, 0.6) 0px, transparent 50%),
+    radial-gradient(at 50% 50%, rgba(9, 10, 25, 0.8) 0px, transparent 100%);
+  background-attachment: fixed;
+  color: var(--text-primary);
+  font-family: var(--font-outfit);
+  min-height: 100vh;
+  overflow-x: hidden;
+  line-height: 1.5;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.2);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 242, 254, 0.3);
+}
+
+/* Glassmorphism Classes */
+.glass-panel {
+  background: var(--bg-card);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  padding: 24px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+}
+
+.glass-panel:hover {
+  border-color: rgba(0, 242, 254, 0.2);
+  box-shadow: 0 8px 32px 0 rgba(0, 242, 254, 0.05);
+}
+
+.glass-panel-interactive {
+  cursor: pointer;
+}
+.glass-panel-interactive:hover {
+  background: var(--bg-card-hover);
+  transform: translateY(-2px);
+  border-color: var(--border-color-glow);
+  box-shadow: var(--glow-blue);
+}
+
+/* Neon Text & Badges */
+.text-neon-blue {
+  color: var(--color-neon-blue);
+  text-shadow: 0 0 8px rgba(0, 242, 254, 0.4);
+}
+.text-neon-green {
+  color: var(--color-neon-green);
+  text-shadow: 0 0 8px rgba(0, 255, 87, 0.4);
+}
+.text-neon-red {
+  color: var(--color-neon-red);
+  text-shadow: 0 0 8px rgba(255, 0, 127, 0.4);
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 9999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border: 1px solid transparent;
+}
+
+.badge-running {
+  background: rgba(0, 255, 87, 0.1);
+  color: var(--color-neon-green);
+  border-color: rgba(0, 255, 87, 0.2);
+  box-shadow: var(--glow-green);
+  animation: pulse-green 2s infinite;
+}
+
+.badge-paused {
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text-secondary);
+  border-color: var(--border-color);
+}
+
+.badge-frozen {
+  background: rgba(255, 0, 127, 0.1);
+  color: var(--color-neon-red);
+  border-color: rgba(255, 0, 127, 0.2);
+  box-shadow: var(--glow-red);
+  animation: pulse-red 1.5s infinite;
+}
+
+.badge-warning {
+  background: rgba(245, 158, 11, 0.1);
+  color: var(--color-neon-yellow);
+  border-color: rgba(245, 158, 11, 0.2);
+}
+
+/* Animations */
+@keyframes pulse-green {
+  0% {
+    box-shadow: 0 0 0 0 rgba(0, 255, 87, 0.4);
+  }
+  70% {
+    box-shadow: 0 0 0 6px rgba(0, 255, 87, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(0, 255, 87, 0);
+  }
+}
+
+@keyframes pulse-red {
+  0% {
+    box-shadow: 0 0 0 0 rgba(255, 0, 127, 0.4);
+  }
+  70% {
+    box-shadow: 0 0 0 8px rgba(255, 0, 127, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(255, 0, 127, 0);
+  }
+}
+
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 20px;
+  border-radius: 10px;
+  font-weight: 600;
+  font-family: var(--font-outfit);
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+  border: 1px solid transparent;
+  outline: none;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--color-neon-blue), var(--color-neon-purple));
+  color: #060814;
+  box-shadow: 0 4px 15px rgba(0, 242, 254, 0.2);
+}
+.btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(0, 242, 254, 0.35);
+}
+
+.btn-success {
+  background: var(--color-neon-green);
+  color: #060814;
+  box-shadow: 0 4px 15px rgba(0, 255, 87, 0.2);
+}
+.btn-success:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(0, 255, 87, 0.35);
+}
+
+.btn-danger {
+  background: var(--color-neon-red);
+  color: #ffffff;
+  box-shadow: 0 4px 15px rgba(255, 0, 127, 0.2);
+}
+.btn-danger:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(255, 0, 127, 0.35);
+}
+
+.btn-secondary {
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+}
+.btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+/* Form Inputs */
+.form-input {
+  background: rgba(0, 0, 0, 0.25);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  color: var(--text-primary);
+  padding: 10px 14px;
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  width: 100%;
+  outline: none;
+  transition: all 0.2s ease;
+}
+.form-input:focus {
+  border-color: var(--color-neon-blue);
+  box-shadow: 0 0 8px rgba(0, 242, 254, 0.15);
+}
+
+.form-label {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  margin-bottom: 6px;
+  font-weight: 500;
+}
+
+/* Animations for grid status */
+.flash-buy {
+  animation: bg-flash-buy 1s ease-out;
+}
+.flash-sell {
+  animation: bg-flash-sell 1s ease-out;
+}
+
+@keyframes bg-flash-buy {
+  0% { background-color: rgba(0, 255, 87, 0.2); }
+  100% { background-color: transparent; }
+}
+
+@keyframes bg-flash-sell {
+  0% { background-color: rgba(255, 0, 127, 0.2); }
+  100% { background-color: transparent; }
+}
